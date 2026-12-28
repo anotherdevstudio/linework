@@ -1,0 +1,156 @@
+.drawings {
+  grid-area: side;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--rule);
+}
+.new {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 12px 4px;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px dashed var(--graphite-light);
+  border-radius: 8px;
+  font: 500 0.875rem / 1 var(--sans);
+}
+.new:hover,
+.new[aria-pressed="true"] {
+  border-color: var(--ink);
+}
+.new[aria-pressed="true"] {
+  border-style: solid;
+  background: var(--raised);
+}
+.drawings ul {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px 12px;
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+.drawings li {
+  position: relative;
+  border-radius: 8px;
+}
+.drawings li:hover {
+  background: var(--paper-2);
+}
+.drawings li[data-on] {
+  background: var(--paper-2);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.item {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 5px;
+  text-align: left;
+  border-radius: 8px;
+}
+.item img {
+  width: 44px;
+  height: 44px;
+  padding: 5px;
+  object-fit: contain;
+  background: var(--sheet);
+  border-radius: 5px;
+  box-shadow: 0 0 0 1px var(--rule);
+}
+.item-text {
+  padding-right: 22px;
+}
+.item-text span {
+  display: block;
+  font: 500 0.8125rem / 1.3 var(--sans);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.item small {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+/* No transform here: the menu is fixed to the window, and a transform would move it. */
+.drawings .pop {
+  position: absolute;
+  right: 6px;
+  top: 0;
+  bottom: 0;
+  display: grid;
+  align-content: center;
+}
+.dots {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: var(--muted);
+}
+.dots:hover,
+.dots[aria-expanded="true"] {
+  color: var(--ink);
+  background: var(--rule);
+}
+.menu {
+  display: grid;
+}
+.menu button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font: 500 0.875rem / 1 var(--sans);
+}
+.menu button:hover {
+  background: var(--paper-2);
+}
+
+.made {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 13px 14px;
+  border-top: 1px solid var(--rule);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.made-by {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.made-mark {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: 22%;
+  background: var(--paper);
+  box-shadow:
+    inset 0 0 0 1px #d6ccb8,
+    0 1px 2px rgb(29 32 39 / 0.18);
+}
+.made-name {
+  font: 400 0.875rem / 1 var(--serif);
+}
+.made-name span {
+  color: var(--accent);
+}
+.made:hover .made-name {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}

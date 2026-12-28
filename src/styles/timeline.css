@@ -1,0 +1,136 @@
+.timeline {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 12px 20px;
+  min-height: 124px;
+  background: var(--paper);
+  border-top: 1px solid var(--rule);
+}
+.timeline.is-empty {
+  display: grid;
+  grid-template-columns: 1fr;
+  place-items: center;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.play {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+}
+.play:hover {
+  background: var(--ink-soft);
+}
+.play:active {
+  scale: 0.96;
+}
+.track {
+  position: relative;
+}
+.lane {
+  position: relative;
+  height: 26px;
+}
+.bar {
+  position: absolute;
+  top: 3px;
+  height: 20px;
+  border-radius: 4px;
+  background: var(--c);
+  opacity: 0.82;
+}
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: -4px -2px;
+}
+.bar:hover {
+  opacity: 1;
+}
+.lane:has([aria-pressed="true"]) .bar {
+  opacity: 0.28;
+}
+.lane .bar[aria-pressed="true"] {
+  opacity: 1;
+  box-shadow:
+    0 0 0 2px var(--paper),
+    0 0 0 3.5px var(--ink);
+  z-index: 1;
+}
+.scrub {
+  display: block;
+  appearance: none;
+  width: calc(100% + 14px);
+  margin: 0 -7px;
+  height: 22px;
+  background:
+    linear-gradient(90deg, var(--ink) var(--at), var(--rule) var(--at)) 50% 50% / calc(100% - 14px)
+    2px no-repeat;
+  cursor: pointer;
+}
+.scrub::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.scrub::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.clock {
+  font: 500 0.875rem / 1 var(--sans);
+  font-variant-numeric: tabular-nums;
+  min-width: 84px;
+  text-align: right;
+}
+.clock span {
+  color: var(--muted);
+}
+.tune {
+  grid-column: 2 / -1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  min-height: 38px;
+}
+.tune .btn {
+  min-height: 34px;
+}
+.tune-slider input {
+  width: 130px;
+}
+.reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 86px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font: 500 0.8125rem / 1 var(--sans);
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+.reset:disabled {
+  opacity: 1;
+  box-shadow: none;
+}
+.reset:disabled svg {
+  visibility: hidden;
+}
+.reset:hover:not(:disabled) {
+  background: var(--paper-2);
+}

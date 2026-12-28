@@ -1,0 +1,122 @@
+.tools {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 14px 12px 0;
+  padding: 5px 8px;
+  background: var(--paper);
+  border-radius: 10px;
+  box-shadow:
+    0 1px 2px rgb(29 32 39 / 0.12),
+    0 6px 18px -10px rgb(29 32 39 / 0.3);
+}
+.line {
+  width: 1px;
+  height: 22px;
+  margin: 0 6px;
+  border: 0;
+  background: var(--rule);
+}
+.tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 36px;
+  height: 36px;
+  border-radius: 7px;
+  font: 500 0.875rem / 1 var(--sans);
+}
+.tool svg {
+  flex: none;
+}
+.tool.text {
+  padding: 0 9px;
+}
+.tool:hover:not(:disabled, [aria-pressed="true"]),
+.tool[aria-expanded="true"] {
+  background: var(--paper-2);
+}
+.tool[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.only-wide,
+.colours,
+.widths {
+  display: flex;
+  align-items: center;
+}
+.only-narrow {
+  display: none;
+}
+.only-narrow > .pop > button .dot {
+  border: 1px solid var(--dot-edge);
+}
+.colours {
+  gap: 2px;
+}
+.swatch {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 36px;
+  cursor: pointer;
+}
+.swatch::after {
+  content: "";
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--dot-edge);
+  border-radius: 50%;
+  background: var(--c) border-box;
+}
+.swatch[aria-pressed="true"]::after,
+.swatch[data-on]::after {
+  box-shadow:
+    0 0 0 2.5px var(--paper),
+    0 0 0 4.5px var(--ink);
+}
+.swatch.any:not([data-on])::after {
+  background: conic-gradient(#b5452f, #c49a2c, #4c8a54, #2f6f9f, #7a4b91, #b5452f) border-box;
+}
+.swatch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.swatch:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  border-radius: 6px;
+}
+
+.pens {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.pens button {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 8px 6px 9px;
+  border-radius: 8px;
+  font: 500 0.8125rem / 1 var(--sans);
+  background: var(--raised);
+  box-shadow: 0 0 0 1px var(--rule);
+}
+.pens button:hover {
+  box-shadow: 0 0 0 1px var(--graphite);
+}
+.pens button[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.sample {
+  width: 86px;
+  height: 28px;
+}

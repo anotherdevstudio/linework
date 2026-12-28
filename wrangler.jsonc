@@ -1,0 +1,9 @@
+// Static hosting on Cloudflare (Workers static assets). No server code, no analytics.
+{
+  "name": "linework",
+  "compatibility_date": "2026-10-01",
+  // The old address stays: drawings made there live in that address's browser storage.
+  "workers_dev": true,
+  "routes": [{ "pattern": "linework.anotherdevstudio.com", "custom_domain": true }],
+  "assets": { "directory": "./dist" }
+}

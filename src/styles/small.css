@@ -1,0 +1,183 @@
+/* Narrow: drawings become a strip under the replay. */
+@media (max-width: 900px) {
+  .app {
+    grid: "top" 52px "work" minmax(0, 1fr) "side" auto / minmax(0, 1fr);
+  }
+  .wordmark {
+    width: auto;
+    font-size: 1.375rem;
+  }
+  .name {
+    flex: 0 1 auto;
+  }
+  .drawings {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    border: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .new {
+    margin: 8px 0 8px 12px;
+    width: 56px;
+    min-height: 56px;
+    padding: 0;
+    justify-content: center;
+  }
+  .new span {
+    display: none;
+  }
+  .drawings ul {
+    display: flex;
+    overflow: auto hidden;
+    padding: 8px 12px;
+  }
+  .drawings li {
+    flex: none;
+  }
+  .item {
+    grid-template-columns: 52px;
+    padding: 2px;
+  }
+  .item img {
+    width: 52px;
+    height: 52px;
+  }
+  .item-text {
+    display: none;
+  }
+  .drawings .pop {
+    display: none;
+  }
+  .drawings li[data-on] .pop {
+    display: block;
+    position: static;
+  }
+  .drawings li[data-on] {
+    display: flex;
+    align-items: center;
+  }
+  .made {
+    grid-column: 1 / -1;
+    justify-content: center;
+    padding: 8px;
+  }
+  .desk {
+    margin: 20px 20px 16px;
+  }
+  .timeline {
+    padding: 10px 14px;
+    gap: 2px 12px;
+  }
+}
+/* Widths where the whole toolbar does not fit beside or above the drawings: the pen becomes one button. */
+@media (max-width: 760px), (min-width: 901px) and (max-width: 980px),
+  (pointer: coarse) and (max-width: 833px),
+  (pointer: coarse) and (min-width: 901px) and (max-width: 1065px) {
+  .only-wide {
+    display: none;
+  }
+  .only-narrow {
+    display: block;
+  }
+}
+@media (max-width: 350px) {
+  .tools {
+    gap: 1px;
+  }
+  .tools .line {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .hide-s {
+    display: none;
+  }
+  .top {
+    padding: 0 12px;
+    gap: 4px;
+  }
+  .line {
+    margin: 0 2px;
+  }
+  .tools {
+    margin-top: 10px;
+  }
+  .clock span {
+    display: none;
+  }
+  .clock {
+    min-width: 0;
+  }
+  .tune {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    gap: 6px 10px;
+  }
+  .tune-slider input {
+    width: 84px;
+  }
+  .tune .cap {
+    font-size: 0.75rem;
+  }
+  .tune > .note {
+    display: none;
+  }
+  .choice button {
+    padding: 0 8px;
+  }
+  .export-in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .preview {
+    min-height: 210px;
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .export-form {
+    padding: 16px;
+    gap: 16px;
+  }
+  .export .choice {
+    flex-wrap: wrap;
+  }
+}
+@media (pointer: coarse) {
+  .tool {
+    min-width: 44px;
+    height: 44px;
+  }
+  .widths .tool {
+    min-width: 38px;
+  }
+  .swatch {
+    width: 38px;
+    height: 44px;
+  }
+  .reset,
+  .btn,
+  .tune .btn,
+  .choice button,
+  .menu button {
+    min-height: 44px;
+  }
+  .dots {
+    width: 36px;
+    height: 44px;
+  }
+  .link {
+    padding: 12px 0;
+  }
+  .lane {
+    height: 36px;
+  }
+  .bar {
+    height: 30px;
+  }
+  .scrub {
+    height: 32px;
+  }
+  .grip {
+    width: 40px;
+    height: 40px;
+  }
+}

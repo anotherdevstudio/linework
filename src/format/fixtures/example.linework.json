@@ -1,0 +1,17 @@
+{
+  "format": "linework", "version": 1,
+  "createdAt": "2026-10-13T14:00:00Z",
+  "device": { "pointerType": "pen", "ua": "Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X)" },
+  "board": { "width": 100, "height": 100 },
+  "takes": [
+    {
+      "id": "t1", "name": "square-1", "prompt": "square",
+      "duration": 1840,
+      "render": { "engine": "perfect-freehand", "size": 8, "thinning": 0.5, "smoothing": 0.5, "streamline": 0.5, "simulatePressure": false, "color": "#1a1a1a" },
+      "strokes": [
+        { "start": 0, "points": [[20, 20, 0.4, 0], [80, 20.5, 0.6, 320], [80.25, 80, 0.55, 640]], "tilt": [[10, -5], [12, -4], [11, -6]] },
+        { "start": 1100, "points": [[80, 80, 0.5, 0], [20, 80, 0.5, 300], [20, 20.1, 0.45, 740]] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="theme-color" content="#f7f3ea" />
+    <link rel="preload" href="/fonts/libron/Libron-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/geist/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="canonical" href="https://linework.anotherdevstudio.com/" />
+    <script>
+      // Before the first paint, so that a theme picked by hand does not flash. See src/ui/useTheme.ts.
+      try {
+        document.documentElement.style.colorScheme = localStorage.getItem("linework:theme") ?? "";
+      } catch {}
+    </script>
+    <title>Linework: draw it, get the animation</title>
+    <meta name="description" content="Draw with a pen, a finger or a mouse. Linework records how you drew it and gives you an SVG that draws itself on your website." />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

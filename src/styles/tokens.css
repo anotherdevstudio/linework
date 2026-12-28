@@ -1,0 +1,39 @@
+/*
+ * Every colour has a light and a dark value, and follows `color-scheme`. The toggle sets it on the page.
+ * Things that show a drawing set it to light, so that pen colours look as they do in the export.
+ * Rust is for the brand and for a pen colour, never for the interface.
+ */
+:root {
+  color-scheme: light dark;
+
+  --paper: light-dark(#f7f3ea, #1d2027);
+  --paper-2: light-dark(#efe9dc, #2a2e37);
+  --raised: light-dark(#fffdf8, #363b46);
+  --desk: light-dark(#e6dece, #13151a);
+  --sheet: #fffdf8;
+  --ink: light-dark(#1d2027, #f0ebe0);
+  --ink-soft: light-dark(#343842, #d5cfc2);
+  --muted: light-dark(#6e6a62, #a8a399);
+  --rule: light-dark(#dcd4c4, #3b404b);
+  --accent: light-dark(#a4472e, #dd7c60);
+  --graphite: light-dark(#77726a, #8f8a81);
+  --graphite-light: light-dark(#9a958c, #716d66);
+  /* Around a dot of pen colour, which can be as dark as the dark theme. */
+  --dot-edge: light-dark(transparent, rgb(240 235 224 / 0.45));
+  --backdrop: light-dark(rgb(29 32 39 / 0.45), rgb(0 0 0 / 0.6));
+  --shadow-pop: 0 12px 32px -12px light-dark(rgb(29 32 39 / 0.22), rgb(0 0 0 / 0.6));
+
+  --serif: "Libron", "Libron Fallback", Georgia, serif;
+  --sans: "Geist", "Geist Fallback", system-ui, sans-serif;
+  --t-h3: clamp(1.375rem, 1.28rem + 0.43vw, 1.625rem);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --d-ui: 200ms;
+}
+
+.paper,
+.item img,
+.preview,
+.made-mark {
+  color-scheme: light;
+}

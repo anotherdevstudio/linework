@@ -1,0 +1,71 @@
+/* The tool. One screen: drawings on the left, the sheet on a darker desk, the replay under it. */
+.app {
+  height: 100dvh;
+  display: grid;
+  grid: "top top" 56px "side work" minmax(0, 1fr) / 232px minmax(0, 1fr);
+  overflow: hidden;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+
+.top {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.wordmark {
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+  width: 206px;
+}
+.wordmark span {
+  color: var(--accent);
+}
+.name {
+  min-width: 0;
+  max-width: 40vw;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font: 500 0.875rem / 1 var(--sans);
+  field-sizing: content;
+}
+.name:hover {
+  border-color: var(--rule);
+}
+.name:focus {
+  border-color: var(--ink);
+  outline: 0;
+  background: var(--raised);
+}
+.error {
+  margin-left: auto;
+  font-size: 0.8125rem;
+  color: var(--accent);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.work {
+  grid-area: work;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: var(--desk);
+}
+
+.broken {
+  height: 100dvh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 16px;
+  text-align: center;
+}
